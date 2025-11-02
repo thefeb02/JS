@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ Assistant Debug</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .debug { background: #f0f0f0; padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .error { background: #ffebee; color: #c62828; }
+        .success { background: #e8f5e8; color: #2e7d32; }
+        .test-area { border: 1px solid #ccc; padding: 20px; margin: 20px 0; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        input { padding: 10px; width: 300px; margin: 10px; }
+    </style>
+</head>
+<body>
+    <h1>FAQ Assistant Debug Test</h1>
+    
+    <div class="debug">
+        <h3>Loading Status:</h3>
+        <div id="loadingStatus">Checking...</div>
+    </div>
+
+    <div class="test-area">
+        <h3>Simple Test:</h3>
+        <input type="text" id="testInput" placeholder="Type a question here..." value="What are your business hours?">
+        <button id="testButton">Test Send</button>
+        <div id="testResult"></div>
+    </div>
+
+    <div class="debug">
+        <h3>Console Logs:</h3>
+        <div id="consoleLogs"></div>
+    </div>
+
+    <script>
+        // Capture console logs
+        const originalLog = console.log;
+        const originalError = console.error;
+        const logDiv = document.getElementById('consoleLogs');
+        
+        function addLogToPage(type, message) {
+            const logEntry = document.createElement('div');
+            logEntry.className = type === 'error' ? 'error' : 'success';
+            logEntry.textContent = `[${type.toUpperCase()}] ${message}`;
+            logDiv.appendChild(logEntry);
+        }
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            addLogToPage('log', args.join(' '));
+        };
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            addLogToPage('error', args.join(' '));
+        };
+        
+        // Load the scripts
+        function loadScript(src) {
+            return new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = src;
+                script.onload = resolve;
+                script.onerror = reject;
+                document.head.appendChild(script);
+            });
+        }
+        
+        async function initialize() {
+            const statusDiv = document.getElementById('loadingStatus');
+            
+            try {
+                statusDiv.innerHTML = 'Loading NLP processor...';
+                await loadScript('faq-nlp.js');
+                statusDiv.innerHTML += '<br>✓ NLP processor loaded';
+                
+                statusDiv.innerHTML += '<br>Loading FAQ app...';
+                await loadScript('faq-app.js');
+                statusDiv.innerHTML += '<br>✓ FAQ app loaded';
+                
+                statusDiv.innerHTML += '<br>✓ All scripts loaded successfully!';
+                statusDiv.className = 'success';
+                
+                // Test button
+                document.getElementById('testButton').addEventListener('click', function() {
+                    const input = document.getElementById('testInput').value;
+                    const result = document.getElementById('testResult');
+                    result.innerHTML = `<p>Testing query: "${input}"</p><p>Check console logs above for details.</p>`;
+                    
+                    if (window.FAQAssistant) {
+                        result.innerHTML += '<p>✓ FAQ Assistant class available</p>';
+                    } else {
+                        result.innerHTML += '<p>✗ FAQ Assistant class not available</p>';
+                    }
+                });
+                
+            } catch (error) {
+                statusDiv.innerHTML += `<br>✗ Error loading scripts: ${error.message}`;
+                statusDiv.className = 'error';
+                console.error('Script loading error:', error);
+            }
+        }
+        
+        // Start initialization when page loads
+        document.addEventListener('DOMContentLoaded', initialize);
+    </script>
+</body>
+</html>

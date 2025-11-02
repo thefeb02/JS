@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart FAQ Assistant</title>
+    <link rel="stylesheet" href="faq-style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-robot"></i> Smart FAQ Assistant</h1>
+            <p>Ask any question and get instant answers using AI-powered matching</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Chat Interface -->
+            <div class="chat-section">
+                <div class="chat-header">
+                    <h3><i class="fas fa-comments"></i> Ask Your Question</h3>
+                    <div class="status-indicator">
+                        <span id="statusIndicator" class="status-ready">Ready</span>
+                    </div>
+                </div>
+
+                <div class="chat-container">
+                    <div id="chatMessages" class="chat-messages">
+                        <div class="message bot-message">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-text">
+                                    Hello! I'm your FAQ assistant. Ask me anything about our products, services, or policies. I'll find the most relevant answer for you!
+                                </div>
+                                <div class="message-time">Just now</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-container">
+                        <div class="input-wrapper">
+                            <input 
+                                type="text" 
+                                id="userInput" 
+                                placeholder="Type your question here..." 
+                                maxlength="500"
+                            >
+                            <button id="sendButton" class="send-button">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="input-suggestions">
+                            <span class="suggestion-label">Try asking:</span>
+                            <button class="suggestion-btn" data-question="What are your business hours?">Business hours</button>
+                            <button class="suggestion-btn" data-question="How can I track my order?">Order tracking</button>
+                            <button class="suggestion-btn" data-question="What is your return policy?">Return policy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Browser -->
+            <div class="faq-section">
+                <div class="faq-header">
+                    <h3><i class="fas fa-list"></i> Browse All FAQs</h3>
+                    <div class="faq-search">
+                        <input type="text" id="faqSearch" placeholder="Search FAQs...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+
+                <div class="faq-categories">
+                    <button class="category-btn active" data-category="all">All</button>
+                    <button class="category-btn" data-category="general">General</button>
+                    <button class="category-btn" data-category="orders">Orders</button>
+                    <button class="category-btn" data-category="shipping">Shipping</button>
+                    <button class="category-btn" data-category="returns">Returns</button>
+                    <button class="category-btn" data-category="account">Account</button>
+                </div>
+
+                <div id="faqList" class="faq-list">
+                    <!-- FAQ items will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Panel -->
+        <div class="analytics-panel" id="analyticsPanel">
+            <div class="analytics-header">
+                <h3><i class="fas fa-chart-bar"></i> Query Analytics</h3>
+                <button id="toggleAnalytics" class="toggle-btn">
+                    <i class="fas fa-chevron-up"></i>
+                </button>
+            </div>
+            <div class="analytics-content">
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <div class="card-header">
+                            <i class="fas fa-brain"></i>
+                            <span>NLP Processing</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="metric">
+                                <span class="metric-label">Tokens:</span>
+                                <span id="tokenCount" class="metric-value">0</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Cleaned Words:</span>
+                                <span id="cleanedWords" class="metric-value">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <div class="card-header">
+                            <i class="fas fa-search"></i>
+                            <span>Similarity Scores</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="metric">
+                                <span class="metric-label">Best Match:</span>
+                                <span id="bestScore" class="metric-value">0%</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Confidence:</span>
+                                <span id="confidence" class="metric-value">Low</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analytics-card">
+                        <div class="card-header">
+                            <i class="fas fa-bullseye"></i>
+                            <span>Intent Detection</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="metric">
+                                <span class="metric-label">Intent:</span>
+                                <span id="detectedIntent" class="metric-value">None</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Category:</span>
+                                <span id="matchedCategory" class="metric-value">General</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="processing-steps">
+                    <h4>Processing Steps:</h4>
+                    <div id="processingSteps" class="steps-list">
+                        <!-- Processing steps will be added dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Panel -->
+        <div class="settings-panel">
+            <button id="settingsToggle" class="settings-toggle">
+                <i class="fas fa-cog"></i>
+            </button>
+            <div id="settingsMenu" class="settings-menu">
+                <h3>NLP Settings</h3>
+                <div class="setting-group">
+                    <label for="similarityThreshold">Similarity Threshold:</label>
+                    <input type="range" id="similarityThreshold" min="0.1" max="1.0" step="0.1" value="0.3">
+                    <span id="thresholdValue">0.3</span>
+                </div>
+                <div class="setting-group">
+                    <label for="maxResults">Max Results:</label>
+                    <input type="number" id="maxResults" min="1" max="10" value="3">
+                </div>
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="enableStemming" checked>
+                        Enable Stemming
+                    </label>
+                </div>
+                <div class="setting-group">
+                    <label>
+                        <input type="checkbox" id="enableStopWords" checked>
+                        Remove Stop Words
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include JavaScript libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js"></script>
+    <script src="faq-nlp.js"></script>
+    <script src="faq-app.js"></script>
+</body>
+</html>

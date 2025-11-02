@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Translator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-language"></i> Language Translator</h1>
+            <p>Translate text between different languages instantly</p>
+        </header>
+
+        <div class="translator-card">
+            <!-- Language Selection -->
+            <div class="language-selector">
+                <div class="source-lang">
+                    <label for="sourceLanguage">From:</label>
+                    <select id="sourceLanguage">
+                        <option value="auto">Auto Detect</option>
+                        <option value="en">English</option>
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                        <option value="it">Italian</option>
+                        <option value="pt">Portuguese</option>
+                        <option value="ru">Russian</option>
+                        <option value="ja">Japanese</option>
+                        <option value="ko">Korean</option>
+                        <option value="zh">Chinese (Simplified)</option>
+                        <option value="ar">Arabic</option>
+                        <option value="hi">Hindi</option>
+                        <option value="ne">Nepali</option>
+                        <option value="bn">Bengali</option>
+                        <option value="ur">Urdu</option>
+                    </select>
+                </div>
+
+                <button id="swapLanguages" class="swap-btn" title="Swap Languages">
+                    <i class="fas fa-exchange-alt"></i>
+                </button>
+
+                <div class="target-lang">
+                    <label for="targetLanguage">To:</label>
+                    <select id="targetLanguage">
+                        <option value="en">English</option>
+                        <option value="es">Spanish</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                        <option value="it">Italian</option>
+                        <option value="pt">Portuguese</option>
+                        <option value="ru">Russian</option>
+                        <option value="ja">Japanese</option>
+                        <option value="ko">Korean</option>
+                        <option value="zh">Chinese (Simplified)</option>
+                        <option value="ar">Arabic</option>
+                        <option value="hi">Hindi</option>
+                        <option value="ne">Nepali</option>
+                        <option value="bn">Bengali</option>
+                        <option value="ur">Urdu</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Translation Interface -->
+            <div class="translation-interface">
+                <div class="input-section">
+                    <div class="input-header">
+                        <span id="detectedLanguage" class="detected-lang"></span>
+                        <span id="characterCount" class="char-count">0/5000</span>
+                    </div>
+                    <textarea 
+                        id="sourceText" 
+                        placeholder="Enter text to translate..." 
+                        maxlength="5000"
+                        rows="6"
+                    ></textarea>
+                    <div class="input-actions">
+                        <button id="clearText" class="action-btn" title="Clear Text">
+                            <i class="fas fa-times"></i>
+                        </button>
+                        <button id="speakSource" class="action-btn" title="Listen">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="output-section">
+                    <div class="output-header">
+                        <span class="translation-label">Translation</span>
+                        <div class="loading-spinner" id="loadingSpinner" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i>
+                        </div>
+                    </div>
+                    <div id="translatedText" class="translated-text">
+                        Translation will appear here...
+                    </div>
+                    <div class="output-actions">
+                        <button id="copyTranslation" class="action-btn" title="Copy Translation" disabled>
+                            <i class="fas fa-copy"></i>
+                        </button>
+                        <button id="speakTarget" class="action-btn" title="Listen" disabled>
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Translate Button -->
+            <button id="translateBtn" class="translate-btn" disabled>
+                <i class="fas fa-language"></i>
+                Translate
+            </button>
+        </div>
+
+        <!-- API Configuration (Hidden by default) -->
+        <div class="api-config" id="apiConfig">
+            <h3><i class="fas fa-cog"></i> API Configuration</h3>
+            <div class="config-option">
+                <label for="apiProvider">Translation Service:</label>
+                <select id="apiProvider">
+                    <option value="mymemory">MyMemory (Free & Fast)</option>
+                    <option value="libre">LibreTranslate (Free)</option>
+                    <option value="google">Google Translate (Free/Limited)</option>
+                    <option value="microsoft">Microsoft Translator</option>
+                </select>
+            </div>
+            <div class="config-option">
+                <label for="apiKey">API Key (if required):</label>
+                <input type="password" id="apiKey" placeholder="Enter your API key">
+                <small>Google Translate and Microsoft Translator require API keys for production use</small>
+            </div>
+            <button id="saveConfig" class="save-btn">Save Configuration</button>
+        </div>
+
+        <!-- Settings Toggle -->
+        <button id="settingsToggle" class="settings-toggle" title="Settings">
+            <i class="fas fa-cog"></i>
+        </button>
+
+        <!-- Footer -->
+        <footer>
+            <p>Sujan kandel | <a href="#" id="aboutLink">About</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
